@@ -2,11 +2,14 @@ package com.meditrack.meditrack_service.service;
 
 import com.meditrack.meditrack_service.model.Appointment;
 import com.meditrack.meditrack_service.service.AppointmentService;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.runner.RunWith;
+import org.junit.runners.BlockJUnit4ClassRunner;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 import java.util.Collections;
+
 
 public class AppointmentServiceTest {
 
