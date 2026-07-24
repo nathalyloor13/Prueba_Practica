@@ -1,4 +1,4 @@
-package model;
+package com.meditrack.meditrack_service.model;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -20,10 +20,21 @@ public final class Appointment {
         this.notifyEmails = notifyEmails != null ? new ArrayList<>(notifyEmails) : new ArrayList<>();
     }
 
-    public String getId() { return id; }
-    public String getPatientName() { return patientName; }
-    public String getSpecialty() { return specialty; }
-    public Double getCostUsd() { return costUsd; }
+    public String getId() {
+        return id;
+    }
+
+    public String getPatientName() {
+        return patientName;
+    }
+
+    public String getSpecialty() {
+        return specialty;
+    }
+
+    public Double getCostUsd() {
+        return costUsd;
+    }
 
     public List<String> getNotifyEmails() {
         return Collections.unmodifiableList(notifyEmails);
