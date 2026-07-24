@@ -1,18 +1,18 @@
 package com.meditrack.meditrack_service.model;
 
-import org.junit.jupiter.api.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.BlockJUnit4ClassRunner;
+import org.junit.jupiter.api.Test; // JUnit 5 Estándar
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import static org.junit.Assert.*;
 
+// Importaciones estáticas correctas de las aserciones nativas de JUnit 5
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 
-public class AppointmentTest {
+class AppointmentTest {
 
     @Test
-    public void getters_valoresValidos_debenRetornarMismosValores() {
+    void getters_valoresValidos_debenRetornarMismosValores() {
         // Arrange
         String id = "A1";
         String name = "Ricardo";
@@ -32,20 +32,20 @@ public class AppointmentTest {
     }
 
     @Test
-    public void constructorYGetter_listaExternaModificada_noDebeModificarEntidad() {
+    void constructorYGetter_listaExternaModificada_noDebeModificarEntidad() {
         // Arrange
         List<String> listaModificable = new ArrayList<>();
         listaModificable.add("original@mail.com");
         Appointment app = new Appointment("A1", "Pedro", "Pediatría", 50.0, listaModificable);
 
         // Act
-        listaModificable.add("intruso@mail.com"); // Modificamos la lista externa original
+        listaModificable.add("intruso@mail.com"); // Modificación post-construcción
 
         // Assert
-        // El tamaño interno no debe verse afectado por el cambio externo (Copia defensiva del constructor)
+        // 1. La inmutabilidad del constructor asegura el aislamiento del tamaño interno
         assertEquals(1, app.getNotifyEmails().size());
 
-        // El getter debe devolver una referencia distinta (Copia defensiva o Unmodifiable)
+        // 2. La copia defensiva bidireccional garantiza que la referencia devuelta es físicamente ajena
         assertNotSame(listaModificable, app.getNotifyEmails());
     }
 }

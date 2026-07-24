@@ -37,6 +37,6 @@ public final class Appointment {
     }
 
     public List<String> getNotifyEmails() {
-        return Collections.unmodifiableList(notifyEmails);
+        return Collections.unmodifiableList(new ArrayList<>(this.notifyEmails));
     }
 }

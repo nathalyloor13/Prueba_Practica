@@ -11,12 +11,13 @@ import java.util.List;
 @Service
 public class AppointmentService {
 
+    // Cambiamos List.of() por unmodifiableList(Arrays.asList()) para máxima compatibilidad de compilador
     private final List<Appointment> db = Arrays.asList(
-            new Appointment("A1", "Ricardo Gomez", "Cardiología", 120.0, Arrays.asList("carlos@mail.com")),
-            new Appointment("A2", "Jennifer Loor", "Pediatría", 80.0, Arrays.asList("ana@mail.com")),
-            new Appointment("A3", "Luis Romero", "Traumatología", 0.0, Arrays.asList("luis@mail.com")),
+            new Appointment("A1", "Ricardo Gomez", "Cardiología", 120.0, Collections.unmodifiableList(Arrays.asList("ricardo@mail.com"))),
+            new Appointment("A2", "Jennifer Loor", "Pediatría", 80.0, Collections.unmodifiableList(Arrays.asList("jennifer@mail.com"))),
+            new Appointment("A3", "Luis Romero", "Traumatología", 0.0, Collections.unmodifiableList(Arrays.asList("luis@mail.com"))),
             new Appointment("A4", "Mariuxi Rodriguez", "Dermatología", 95.0, Collections.emptyList()),
-            new Appointment("A5", "Elena Pinargote", "Ginecología", 110.0, Arrays.asList("elena@mail.com"))
+            new Appointment("A5", "Elena Pinargote", "Ginecología", 110.0, Collections.unmodifiableList(Arrays.asList("elena@mail.com")))
     );
 
     public Flux<Appointment> getValidAppointments() {

@@ -1,20 +1,16 @@
 package com.meditrack.meditrack_service.service;
 
 import com.meditrack.meditrack_service.model.Appointment;
-import com.meditrack.meditrack_service.service.AppointmentService;
-import org.junit.jupiter.api.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.BlockJUnit4ClassRunner;
+import org.junit.jupiter.api.Test; // JUnit 5 Estándar
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 import java.util.Collections;
 
-
 public class AppointmentServiceTest {
 
     @Test
-    public void getValidAppointments_debeEmitirSoloLasTresValidas() {
+    void getValidAppointments_debeEmitirSoloLasTresValidas() {
         // Arrange
         AppointmentService service = new AppointmentService();
 
@@ -23,12 +19,12 @@ public class AppointmentServiceTest {
 
         // Assert
         StepVerifier.create(flujo)
-                .expectNextCount(3)
+                .expectNextCount(3) // Valida las 3 citas válidas del DB mock
                 .verifyComplete();
     }
 
     @Test
-    public void getValidAppointments_cuandoFlujoEsVacio_debeEmitirCitaPorDefecto() {
+    void getValidAppointments_cuandoFlujoEsVacio_debeEmitirCitaPorDefecto() {
         // Arrange
         AppointmentService serviceVacio = new AppointmentService() {
             @Override
@@ -43,12 +39,12 @@ public class AppointmentServiceTest {
 
         // Assert
         StepVerifier.create(flujo)
-                .expectNextMatches(app -> app.getId().equals("EMPTY"))
+                .expectNextMatches(app -> app.getId().equals("EMPTY") && app.getPatientName().equals("N/A"))
                 .verifyComplete();
     }
 
     @Test
-    public void findById_idInexistente_debeRetornarError() {
+    void findById_idInexistente_debeRetornarError() {
         // Arrange
         AppointmentService service = new AppointmentService();
 
@@ -57,7 +53,7 @@ public class AppointmentServiceTest {
 
         // Assert
         StepVerifier.create(resultado)
-                .expectError(RuntimeException.class)
+                .expectErrorMessage("Cita no encontrada con el ID: X99")
                 .verify();
     }
 }
